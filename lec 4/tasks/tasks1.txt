@@ -158,14 +158,13 @@ Implement the Delete Account feature, allowing authenticated users to permanentl
 
 ---
 
-# Bonus (Optional)
-
+# Bonus 
 * Improve project structure using Clean Code principles.
 * Add input validation on both frontend and backend.
 * Handle all exceptions using Global Exception Handling.
 * Display user-friendly success and error messages.
 * Follow MVC best practices throughout the project.
---------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------
 E-Wallet System pls convert to web application
 ------------------------------------------------------------------------
 all tasks on all lec 
