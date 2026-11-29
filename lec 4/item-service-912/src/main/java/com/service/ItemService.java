@@ -6,15 +6,15 @@ import com.model.Item;
 
 public interface ItemService {
 
-	List<Item> getItems();
-	
-	Item getItem(Long id);
-	
-	boolean addItem(Item item);
+boolean addItem(Item item);
 	
 	boolean updateItem(Item item);
 	
-	boolean deleteItem(Long id);
+	Item getItemById(Long id);
+	
+	List<Item> getItems();
+	
+	boolean removeItemById(Long id);
 	
 	
 }

@@ -30,43 +30,34 @@ public class ItemController extends HttpServlet {
 	
 	@Resource(name = "jdbc/item")
 	private DataSource dataSource;
-	
+
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		try {
-			String action = request.getParameter("action");
+	
+		String action = request.getParameter("action");
+		
+		if (Objects.isNull(action)) {
+			action = "showItems";
+		}
+		
+		switch(action) {
+			case "showItems":
+				showItems(request, response);
+				break;
+			case "showItem":
+				showItem(request, response);
+				break;
+			case "addItem":
+				addItem(request, response);
+				break;
+			case "updateItem":
+				updateItem(request, response);
+				break;
+			case "deleteItem":
+				deleteItem(request, response);
+				break;
+			default:
+				showItems(request, response);
 			
-			if (Objects.isNull(action)) {
-				action = "showItems";
-			}
-			
-			switch (action) {
-				case "showItems":
-					showItems(request, response);
-					break;
-	
-				case "showItem":
-					showItem(request, response);
-					break;
-				
-				case "addItem":
-					addItem(request, response);
-					break;
-	
-				case "editItem":
-					editItem(request, response);
-					break;
-	
-				case "deleteItem":
-					deleteItem(request, response);
-					break;
-				
-				default:
-					showItems(request, response);
-					
-			}
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		}
 	}
 
@@ -74,34 +65,83 @@ public class ItemController extends HttpServlet {
 		doGet(request, response);
 	}
 
-
 	private void deleteItem(HttpServletRequest request, HttpServletResponse response) {
-		// TODO Auto-generated method stub
+		// TODO get all items DONE
+		ItemService itemService = new ItemServiceImpl(dataSource);
+		Long id = Long.parseLong(request.getParameter("id"));
+		
+		boolean isItemDeleted = itemService.removeItemById(id);
+		
+		if (isItemDeleted) {
+			showItems(request, response);
+		}
 		
 	}
 
-	private void editItem(HttpServletRequest request, HttpServletResponse response) {
-		// TODO Auto-generated method stub
+	private void updateItem(HttpServletRequest request, HttpServletResponse response) {
+		// TODO get all items DONE
+		ItemService itemService = new ItemServiceImpl(dataSource);
 		
+		Long id = Long.parseLong(request.getParameter("id"));
+		String name = request.getParameter("name");
+		Double price = Double.parseDouble(request.getParameter("price"));
+		int totalNumber = Integer.parseInt(request.getParameter("totalNumber"));
+		
+		Item item = new Item(name, price, totalNumber);
+		
+		boolean isItemAdded = itemService.updateItem(item);
+		
+		if (isItemAdded) {
+			showItems(request, response);
+		}
 	}
 
 	private void addItem(HttpServletRequest request, HttpServletResponse response) {
-		// TODO Auto-generated method stub
+		// TODO get all items DONE
+		ItemService itemService = new ItemServiceImpl(dataSource);
 		
+		String name = request.getParameter("name");
+		Double price = Double.parseDouble(request.getParameter("price"));
+		int totalNumber = Integer.parseInt(request.getParameter("totalNumber"));
+		Item item = new Item(name, price, totalNumber);
+		
+		boolean isItemAdded = itemService.addItem(item);
+		
+		if (isItemAdded) {
+			showItems(request, response);
+		}
 	}
 
 	private void showItem(HttpServletRequest request, HttpServletResponse response) {
-		// TODO Auto-generated method stub
+		ItemService itemService = new ItemServiceImpl(dataSource);
+		Long id = Long.parseLong(request.getParameter("id"));
+		
+		Item item = itemService.getItemById(id);
+		if (Objects.nonNull(item)) {
+			request.setAttribute("itemData", item);
+			try {
+				request.getRequestDispatcher("update-item.jsp").forward(request, response);
+			} catch (ServletException | IOException e) {
+				System.out.println("Exc: " + e.getMessage());
+			}
+		}
+		
 		
 	}
 
-	private void showItems(HttpServletRequest request, HttpServletResponse response) throws SQLException {
-		
-		// GET DATA .......
+	private void showItems(HttpServletRequest request, HttpServletResponse response) {
+		// TODO get all items DONE
 		ItemService itemService = new ItemServiceImpl(dataSource);
 		List<Item> items = itemService.getItems();
 		
-		// TODO front-end 
+		// TODO send items to view
+		request.setAttribute("itemsData", items);
+		
+		try {
+			request.getRequestDispatcher("showItems.jsp").forward(request, response);
+		} catch (ServletException | IOException e) {
+			System.out.println("Exc: " + e.getMessage());
+		}
 	}
 
 }

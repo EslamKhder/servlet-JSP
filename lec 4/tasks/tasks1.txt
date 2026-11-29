@@ -35,17 +35,17 @@ Add appropriate database constraints for the `Item` table:
 
   * Not Null
   * Unique
-  * Length validation
+  * Length validation    -- TODO
 
 * `price`
 
   * Not Null
-  * Must be greater than 0
+  * Must be greater than 0    -- TODO
 
 * `totalNumber`
 
   * Not Null
-  * Must be greater than or equal to 0
+  * Must be greater than or equal to 0   -- TODO
 
 ---
 
@@ -55,6 +55,8 @@ Add appropriate database constraints for the `Item` table:
 * Redirect users to the error page whenever any feature fails.
 * Display a meaningful error message.
 
+
+* create new file Not Found when user enter invalid action
 ---
 
 ## 5. Empty State
@@ -72,12 +74,14 @@ Add appropriate database constraints for the `Item` table:
 * Create the Login frontend page.
 * Implement the Login feature.
 * After successful login, redirect the user to the Items page.
+* Error Exist, show error on same page  Login frontend page.
 
 ## 7. Signup
 
 * Create the Signup frontend page.
 * Implement the Signup feature.
 * After successful signup, redirect the user to the Items page.
+* Error Exist, show error on same page signup frontend page.
 
 ## 8. Session Management
 
